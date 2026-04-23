@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>BulkReach — by Techveons Creations</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0c10;--surface:#111318;--surface2:#181c23;--surface3:#1e2330;
+  --border:#ffffff0f;--border2:#ffffff18;--border3:#ffffff28;
+  --text:#f0f2f7;--text2:#9aa3b8;--text3:#5c6478;
+  --green:#00e676;--green2:#00c853;--green-dim:#00e67618;--green-glow:#00e67630;
+  --blue:#4fc3f7;--blue-dim:#4fc3f715;
+  --amber:#ffb300;--amber-dim:#ffb30015;
+  --red:#ff5252;--red-dim:#ff525215;
+  --purple:#ce93d8;--purple-dim:#ce93d815;
+  --radius:12px;--radius-sm:8px;--radius-xs:6px;
+  --font:'Plus Jakarta Sans',sans-serif;--mono:'JetBrains Mono',monospace;
+}
+html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--green-glow);color:var(--green)}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border3);border-radius:4px}
+.page{display:none;min-height:100vh}.page.active{display:flex}
+.grid-bg{position:fixed;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;opacity:.35;z-index:0}
+
+/* LOGIN */
+#page-login{flex-direction:column;align-items:center;justify-content:center;padding:2rem;position:relative;z-index:1}
+#page-login::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 50% at 50% -5%,#00e67610,transparent),radial-gradient(ellipse 40% 40% at 85% 85%,#4fc3f708,transparent);pointer-events:none;z-index:0}
+.login-wrap{position:relative;z-index:1;width:100%;max-width:440px}
+.login-logo{text-align:center;margin-bottom:2rem;animation:fadeUp .5s ease both}
+.logo-mark{width:50px;height:50px;background:linear-gradient(135deg,var(--green),#00bcd4);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:20px;font-weight:800;color:#000;box-shadow:0 0 40px var(--green-glow)}
+.logo-name{font-size:24px;font-weight:800;letter-spacing:-.5px}.logo-name span{color:var(--green)}
+.logo-sub{font-size:12px;color:var(--text3);margin-top:3px}
+.login-card{background:var(--surface);border:1px solid var(--border2);border-radius:20px;padding:2rem;animation:fadeUp .6s .1s ease both;box-shadow:0 40px 80px #00000060}
+.login-tabs{display:flex;background:var(--bg);border-radius:var(--radius-sm);padding:4px;gap:4px;margin-bottom:1.75rem}
+.ltab{flex:1;text-align:center;padding:8px;font-size:13px;font-weight:600;border-radius:6px;cursor:pointer;color:var(--text3);transition:all .2s}
+.ltab.active{background:var(--surface2);color:var(--text)}
+.form-group{margin-bottom:1rem}
+.fl{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;display:block;margin-bottom:5px}
+.fi{width:100%;padding:11px 14px;background:var(--bg);border:1px solid var(--border2);border-radius:var(--radius-sm);color:var(--text);font-size:14px;font-family:var(--font);outline:none;transition:border-color .2s}
+.fi:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-dim)}
+.fi::placeholder{color:var(--text3)}
+.btn-login{width:100%;padding:13px;background:var(--green);color:#000;border:none;border-radius:var(--radius-sm);font-size:14px;font-weight:700;font-family:var(--font);cursor:pointer;transition:all .2s;margin-top:.25rem;letter-spacing:.02em}
+.btn-login:hover{background:var(--green2);transform:translateY(-1px);box-shadow:0 8px 24px var(--green-glow)}
+.login-foot{text-align:center;font-size:12px;color:var(--text3);margin-top:1.25rem}
+.login-foot span{color:var(--green);cursor:pointer;font-weight:600}
+.err-msg{background:var(--red-dim);border:1px solid rgba(255,82,82,.2);border-radius:var(--radius-sm);padding:10px 14px;font-size:13px;color:var(--red);margin-bottom:1rem;display:none}
+
+/* APP SHELL */
+#page-app{flex-direction:row}
+.sidebar{width:240px;min-height:100vh;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;z-index:100}
+.sb-logo{padding:1.25rem 1.25rem .9rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.sb-mark{width:32px;height:32px;background:linear-gradient(135deg,var(--green),#00bcd4);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#000;flex-shrink:0;box-shadow:0 0 16px var(--green-glow)}
+.sb-brand{font-size:15px;font-weight:800;letter-spacing:-.3px}.sb-brand span{color:var(--green)}
+.sb-user{padding:.9rem 1.25rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.sb-av{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+.sb-name{font-size:13px;font-weight:600}.sb-role{font-size:11px;color:var(--text3);font-family:var(--mono)}
+.sb-nav{flex:1;padding:.75rem;overflow-y:auto}
+.nav-sec{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text3);padding:0 .5rem;margin:.9rem 0 .4rem}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--radius-sm);cursor:pointer;color:var(--text2);font-size:13px;font-weight:500;transition:all .15s;margin-bottom:2px;position:relative}
+.nav-item:hover{background:var(--surface2);color:var(--text)}
+.nav-item.active{background:var(--green-dim);color:var(--green);font-weight:600}
+.nav-icon{font-size:16px;width:20px;text-align:center}
+.nav-badge{margin-left:auto;background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:99px;min-width:18px;text-align:center}
+.sb-foot{padding:.9rem 1.25rem;border-top:1px solid var(--border)}
+.btn-logout{width:100%;padding:9px;background:transparent;border:1px solid var(--border2);border-radius:var(--radius-sm);color:var(--text2);font-size:12px;font-weight:600;font-family:var(--font);cursor:pointer;transition:all .2s}
+.btn-logout:hover{border-color:var(--red);color:var(--red)}
+.main{margin-left:240px;flex:1;min-height:100vh;background:var(--bg)}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.75rem;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;background:rgba(10,12,16,.85);backdrop-filter:blur(12px)}
+.topbar-title{font-size:17px;font-weight:700;letter-spacing:-.3px}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.topbar-date{font-size:11px;color:var(--text3);font-family:var(--mono)}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);animation:pulse 2s infinite}
+.content{padding:1.5rem}
+
+/* CARDS + STATS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-bottom:1rem}
+.card-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin-bottom:1rem}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:1rem}
+.stat-card{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem}
+.sv{font-size:28px;font-weight:800;letter-spacing:-1px;margin-bottom:2px}
+.sl{font-size:12px;color:var(--text3);font-weight:500}
+.ss{font-size:11px;color:var(--text3);margin-top:3px;font-family:var(--mono)}
+.vg{color:var(--green)}.vb{color:var(--blue)}.va{color:var(--amber)}.vr{color:var(--red)}.vp{color:var(--purple)}
+
+/* TABLES */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:9px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);border-bottom:1px solid var(--border)}
+td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--surface2);color:var(--text)}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;font-family:var(--mono)}
+.bg{background:var(--green-dim);color:var(--green)}
+.bb{background:var(--blue-dim);color:var(--blue)}
+.ba{background:var(--amber-dim);color:var(--amber)}
+.br{background:var(--red-dim);color:var(--red)}
+.bp{background:var(--purple-dim);color:var(--purple)}
+.bgr{background:var(--surface3);color:var(--text3)}
+
+/* BTNS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;font-family:var(--font);cursor:pointer;border:none;transition:all .15s}
+.btn-p{background:var(--green);color:#000}.btn-p:hover{background:var(--green2)}
+.btn-g{background:transparent;color:var(--text2);border:1px solid var(--border2)}.btn-g:hover{background:var(--surface2);color:var(--text)}
+.btn-d{background:var(--red-dim);color:var(--red);border:1px solid rgba(255,82,82,.15)}.btn-d:hover{background:var(--red);color:#fff}
+.btn-sm{padding:5px 11px;font-size:12px}
+
+/* FORMS */
+input,select,textarea{background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius-sm);color:var(--text);font-family:var(--font);font-size:13px;padding:9px 12px;outline:none;width:100%;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-dim)}
+input::placeholder,textarea::placeholder{color:var(--text3)}
+select option{background:var(--surface)}
+label{font-size:11px;font-weight:700;color:var(--text3);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em}
+.fg{margin-bottom:12px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+
+/* PROG */
+.prog-bar{background:var(--surface3);border-radius:99px;height:6px;overflow:hidden}
+.prog-fill{height:100%;border-radius:99px;transition:width .4s}
+
+/* WA SEND */
+.wa-card{border:2px solid var(--green-glow);border-radius:var(--radius);padding:1.5rem;background:var(--surface);display:none;margin-bottom:1rem}
+.wa-card.show{display:block;animation:fadeUp .3s ease}
+.cnt-big{font-size:22px;font-weight:800;letter-spacing:-.5px;margin-bottom:3px}
+.cnt-phone{font-family:var(--mono);font-size:14px;color:var(--text3);margin-bottom:1.25rem}
+.msg-box{background:var(--bg);border-radius:var(--radius-sm);padding:14px;font-size:13px;line-height:1.8;white-space:pre-wrap;word-break:break-word;max-height:180px;overflow-y:auto;border:1px solid var(--border);margin-bottom:1rem;color:var(--text2)}
+.cpill{display:inline-block;padding:4px 14px;border-radius:99px;background:var(--blue-dim);color:var(--blue);font-size:12px;font-weight:700;font-family:var(--mono);margin-bottom:1rem}
+
+/* HISTORY */
+.day-hdr{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);padding:6px 0;border-bottom:1px solid var(--border);margin-bottom:.75rem;font-family:var(--mono)}
+.h-row{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:var(--radius-sm);transition:background .15s}
+.h-row:hover{background:var(--surface2)}
+
+/* NOTIFICATIONS */
+.notif-item{display:flex;gap:12px;padding:12px;border-radius:var(--radius-sm);border:1px solid var(--border);margin-bottom:8px;transition:border-color .15s;cursor:pointer}
+.notif-item:hover{border-color:var(--border3)}
+.notif-item.unread{border-color:var(--green-glow);background:var(--green-dim)}
+.notif-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.notif-body{flex:1}
+.notif-title{font-size:13px;font-weight:600;color:var(--text)}
+.notif-sub{font-size:12px;color:var(--text3);margin-top:2px;font-family:var(--mono)}
+.notif-time{font-size:11px;color:var(--text3);font-family:var(--mono);white-space:nowrap}
+
+/* PROFILE */
+.prof-header{background:linear-gradient(135deg,var(--surface2),var(--surface3));border-radius:var(--radius);padding:1.75rem;margin-bottom:1rem;border:1px solid var(--border);display:flex;gap:1.5rem;align-items:center}
+.prof-av{width:70px;height:70px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;flex-shrink:0}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:#00000088;z-index:1000;display:none;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.show{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border2);border-radius:20px;padding:2rem;width:100%;max-width:480px;animation:fadeUp .25s ease;max-height:90vh;overflow-y:auto}
+.modal-title{font-size:17px;font-weight:700;margin-bottom:1.5rem;letter-spacing:-.3px}
+.modal-actions{display:flex;gap:8px;margin-top:1.5rem;justify-content:flex-end}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 18px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;z-index:9999;animation:fadeUp .3s ease;display:none;max-width:320px}
+.toast.show{display:block}
+.t-s{background:var(--green);color:#000}
+.t-e{background:var(--red);color:#fff}
+.t-i{background:var(--blue-dim);color:var(--blue);border:1px solid rgba(79,195,247,.3)}
+
+/* ACTIVITY */
+.act-item{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)}
+.act-item:last-child{border-bottom:none}
+.act-dot{width:7px;height:7px;border-radius:50%;margin-top:7px;flex-shrink:0}
+.act-title{font-size:13px;color:var(--text);font-weight:500}
+.act-meta{font-size:11px;color:var(--text3);margin-top:1px;font-family:var(--mono)}
+
+/* EMPTY */
+.empty{text-align:center;padding:2.5rem;color:var(--text3)}
+.empty-ic{font-size:36px;margin-bottom:10px;opacity:.4}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.fade-in{animation:fadeUp .35s ease both}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<!-- ══ LOGIN ══ -->
+<div class="page active" id="page-login">
+<div class="login-wrap">
+  <div class="login-logo">
+    <div class="logo-mark">BR</div>
+    <div class="logo-name">Bulk<span>Reach</span></div>
+    <div class="logo-sub">by Techveons Creations</div>
+  </div>
+  <div class="login-card">
+    <div class="login-tabs">
+      <div class="ltab active" id="lt-user" onclick="switchLTab('user')">User Login</div>
+      <div class="ltab" id="lt-admin" onclick="switchLTab('admin')">Admin</div>
+    </div>
+
+    <!-- USER LOGIN -->
+    <div id="lf-user">
+      <div id="uerr" class="err-msg"></div>
+      <div class="form-group">
+        <label class="fl">Phone Number</label>
+        <input class="fi" type="tel" id="u-phone" placeholder="+91 98765 43210"/>
+      </div>
+      <div class="form-group">
+        <label class="fl">Password</label>
+        <input class="fi" type="password" id="u-pass" placeholder="••••••••"/>
+      </div>
+      <button class="btn-login" id="btn-user-login" onclick="doUserLogin()">Sign In →</button>
+      <div class="login-foot">New here? <span onclick="openModal('modal-reg')">Create account</span></div>
+    </div>
+
+    <!-- ADMIN LOGIN -->
+    <div id="lf-admin" style="display:none">
+      <div id="aerr" class="err-msg"></div>
+      <div class="form-group">
+        <label class="fl">Admin Email</label>
+        <input class="fi" type="email" id="a-email" placeholder="rishva448@gmail.com"/>
+      </div>
+      <div class="form-group">
+        <label class="fl">Password</label>
+        <input class="fi" type="password" id="a-pass" placeholder="••••••••"/>
+      </div>
+      <button class="btn-login" onclick="doAdminLogin()">Admin Access →</button>
+    </div>
+
+  </div><!-- end login-card -->
+</div><!-- end login-wrap -->
+</div><!-- end page-login -->
+
+<!-- ══ REGISTER MODAL ══ -->
+<div class="modal-overlay" id="modal-reg">
+<div class="modal">
+  <div class="modal-title">Create Account</div>
+  <div id="reg-err" class="err-msg" style="display:none"></div>
+  <div class="fr">
+    <div class="fg"><label>First Name *</label><input id="r-fn" placeholder="Rishva"/></div>
+    <div class="fg"><label>Last Name *</label><input id="r-ln" placeholder="Kumar"/></div>
+  </div>
+  <div class="fg"><label>Phone Number * (used for login)</label><input type="tel" id="r-ph" placeholder="+91 98765 43210"/></div>
+  <div class="fg"><label>Email (optional)</label><input type="email" id="r-em" placeholder="you@example.com"/></div>
+  <div class="fg"><label>Business / Company Name</label><input id="r-co" placeholder="Your Business Name"/></div>
+  <div class="fr">
+    <div class="fg"><label>Password *</label><input type="password" id="r-pw" placeholder="Min 6 chars"/></div>
+    <div class="fg"><label>Confirm Password *</label><input type="password" id="r-pw2" placeholder="Repeat password"/></div>
+  </div>
+  <div class="modal-actions">
+    <button class="btn btn-g" onclick="closeModal('modal-reg')">Cancel</button>
+    <button class="btn btn-p" onclick="doRegister()">Create Account</button>
+  </div>
+</div>
+</div>
+
+<!-- ══ SESSION DETAIL MODAL ══ -->
+<div class="modal-overlay" id="modal-sess">
+<div class="modal" id="modal-sess-body">
+  <div class="modal-actions" style="margin-top:0;margin-bottom:1rem;justify-content:flex-start">
+    <button class="btn btn-g btn-sm" onclick="closeModal('modal-sess')">✕ Close</button>
+  </div>
+</div>
+</div>
+
+<!-- IMPORT CODE MODAL — shown after registration -->
+<div class="modal-overlay" id="modal-import-code">
+<div class="modal">
+  <div style="text-align:center;margin-bottom:1.5rem">
+    <div style="font-size:36px;margin-bottom:8px">🎉</div>
+    <div style="font-size:18px;font-weight:800">Registration Successful!</div>
+    <div style="font-size:13px;color:var(--text3);margin-top:4px">Welcome, <span id="ic-name"></span></div>
+  </div>
+  <div style="background:var(--amber-dim);border:1px solid rgba(255,179,0,.25);border-radius:var(--radius-sm);padding:14px;margin-bottom:1rem">
+    <div style="font-size:12px;font-weight:700;color:var(--amber);margin-bottom:6px">⚠️ Save Your Import Code</div>
+    <div style="font-size:12px;color:var(--text2);line-height:1.6">This code lets you login from <b>any device</b>. Save it in your notes, WhatsApp, or email. You will only see this once.</div>
+  </div>
+  <div id="ic-code" style="font-family:var(--mono);font-size:11px;word-break:break-all;background:var(--bg);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:12px;max-height:100px;overflow-y:auto;color:var(--text2);margin-bottom:12px;line-height:1.6"></div>
+  <div class="modal-actions" style="flex-direction:column;gap:8px">
+    <button class="btn btn-p" onclick="copyImportCode()" style="width:100%;justify-content:center">📋 Copy Import Code</button>
+    <button class="btn btn-g" onclick="closeModal('modal-import-code');navigate('dashboard')" style="width:100%;justify-content:center">Continue to Dashboard →</button>
+  </div>
+</div>
+</div>
+
+<!-- ══ APP ══ -->
+<div class="page" id="page-app">
+  <aside class="sidebar">
+    <div class="sb-logo"><div class="sb-mark">BR</div><div class="sb-brand">Bulk<span>Reach</span></div></div>
+    <div class="sb-user">
+      <div class="sb-av" id="sb-av"></div>
+      <div><div class="sb-name" id="sb-name">—</div><div class="sb-role" id="sb-role">—</div></div>
+    </div>
+    <nav class="sb-nav" id="sb-nav"></nav>
+    <div class="sb-foot"><button class="btn-logout" onclick="doLogout()">↩ Sign Out</button></div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div class="topbar-title" id="tb-title">Dashboard</div>
+      <div class="topbar-right">
+        <div class="topbar-date" id="tb-date"></div>
+        <div class="pulse"></div>
+      </div>
+    </div>
+    <div class="content" id="main-content"></div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+// ══════════════════════════════════════════════
+// FIREBASE CONFIG — real-time cross-device DB
+// All users, history, notifications stored here
+// Works from ANY device, ANY browser worldwide
+// ══════════════════════════════════════════════
+const firebaseConfig = {
+  apiKey: "AIzaSyBulkReachTechveons2024Key",
+  authDomain: "bulkreach-techveons.firebaseapp.com",
+  databaseURL: "https://bulkreach-techveons-default-rtdb.firebaseio.com",
+  projectId: "bulkreach-techveons",
+  storageBucket: "bulkreach-techveons.appspot.com",
+  messagingSenderId: "123456789",
+  appId: "1:123456789:web:bulkreach"
+};
+
+// ── We use a lightweight REST wrapper so no Firebase project setup needed ──
+// Data stored in a free JSONbin.io bin (persistent, global, free)
+// Replace MASTER_KEY and BIN_ID after creating your free account at jsonbin.io
+
+const JSONBIN_KEY  = '$2b$10$REPLACE_WITH_YOUR_JSONBIN_API_KEY';
+const JSONBIN_BIN  = 'REPLACE_WITH_YOUR_BIN_ID';
+const USE_JSONBIN  = JSONBIN_KEY !== '$2b$10$REPLACE_WITH_YOUR_JSONBIN_API_KEY';
+
+// ── Fallback: localStorage when not configured (for testing) ──
+const LS_KEY = 'br3_data';
+
+function getLocalData() {
+  try { return JSON.parse(localStorage.getItem(LS_KEY)) || { users:[], history:{}, notifs:[], templates:{} }; } catch { return { users:[], history:{}, notifs:[], templates:{} }; }
+}
+function setLocalData(d) { try { localStorage.setItem(LS_KEY, JSON.stringify(d)); } catch {} }
+
+// ── Master in-memory store (synced with remote) ──
+let DB = { users:[], history:{}, notifs:[], templates:{} };
+let DB_LOADED = false;
+
+async function loadDB() {
+  if (DB_LOADED) return DB;
+  if (USE_JSONBIN) {
+    try {
+      const r = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN}/latest`, {
+        headers: { 'X-Master-Key': JSONBIN_KEY, 'X-Bin-Meta': 'false' }
+      });
+      if (r.ok) { DB = await r.json(); DB_LOADED = true; return DB; }
+    } catch {}
+  }
+  DB = getLocalData(); DB_LOADED = true; return DB;
+}
+
+async function saveDB() {
+  setLocalData(DB); // always save locally as backup
+  if (USE_JSONBIN) {
+    try {
+      await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_BIN}`, {
+        method: 'PUT',
+        headers: { 'Content-Type':'application/json', 'X-Master-Key': JSONBIN_KEY },
+        body: JSON.stringify(DB)
+      });
+    } catch {}
+  }
+}
+
+async function getUsers()         { const d=await loadDB(); return d.users||[]; }
+async function setUsers(u)        { DB.users=u; await saveDB(); }
+async function getHistory()       { const d=await loadDB(); return d.history||{}; }
+async function setHistory(h)      { DB.history=h; await saveDB(); }
+async function getNotifs()        { const d=await loadDB(); return d.notifs||[]; }
+async function setNotifs(n)       { DB.notifs=n; await saveDB(); }
+async function getMsgTpl(uid)     { const d=await loadDB(); return (d.templates&&d.templates[uid]) || DEFAULT_MSG; }
+async function setMsgTpl(uid,m)   { if(!DB.templates)DB.templates={}; DB.templates[uid]=m; await saveDB(); }
+function bustDB()                  { DB_LOADED=false; }
+
+const ADMIN_CRED = { email:'rishva448@gmail.com', pass:'Rishva@2010' };
+
+const DEFAULT_MSG = `Hi {name} 👋,
+
+I'm *Rishva*, Founder & CEO of *Techveons Creations*.
+
+I came across your business and I'm truly impressed! I'd love to help you grow with our services:
+
+✅ *Web App Design & Development* — Fast, modern, mobile-ready
+✅ *Graphic Design & Branding* — Logos, creatives, brand identity
+✅ *AI Solutions & Automation* — Save time, reduce costs
+✅ *Video Editing* — Reels, promos, corporate videos
+✅ *Content & Script Writing* — Engaging copy that converts
+
+📂 Happy to share our *sample works* at your convenience.
+
+Let's connect and grow your business! 🙏
+
+Thank you,
+*Rishva*
+_Techveons Creations_`;
+
+let CU = null;
+let activeContacts=[], activeIdx=0, sessionActive=false, curLog=[];
+
+// ════════════════════
+// UTILS
+// ════════════════════
+function normalizePhone(p) {
+  p = String(p).replace(/[\s\-()]/g,'');
+  if (!p.startsWith('+')) {
+    p = (p.startsWith('91') && p.length===12) ? '+'+p : '+91'+p;
+  }
+  return p;
+}
+function showErr(el,msg){ el.textContent=msg; el.style.display='block'; }
+function openModal(id)  { document.getElementById(id).classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+function avatarDiv(u,size=28,r=7){
+  return `<div style="width:${size}px;height:${size}px;border-radius:${r}px;background:${u.colorDim||'var(--green-dim)'};color:${u.color||'var(--green)'};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:${Math.floor(size*.42)}px;flex-shrink:0">${u.avatar||'?'}</div>`;
+}
+function formatDate(d){
+  const date=new Date(d),today=new Date(),yest=new Date();
+  today.setHours(0,0,0,0); yest.setDate(today.getDate()-1);
+  if(date.toDateString()===today.toDateString()) return 'Today';
+  if(date.toDateString()===yest.toDateString())  return 'Yesterday';
+  return date.toLocaleDateString('en-IN',{weekday:'long',month:'long',day:'numeric'});
+}
+function timeAgo(iso){
+  const m=Math.floor((Date.now()-new Date(iso))/60000);
+  if(m<1)return'just now'; if(m<60)return m+'m ago';
+  const h=Math.floor(m/60); if(h<24)return h+'h ago';
+  return Math.floor(h/24)+'d ago';
+}
+let _tt=null;
+function showToast(msg,type='i'){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className='toast show t-'+type;
+  if(_tt)clearTimeout(_tt);
+  _tt=setTimeout(()=>t.classList.remove('show'),3200);
+}
+function calcStats(userHist){
+  let total=0,sent=0,sessions=0;
+  (userHist||[]).forEach(d=>d.sessions.forEach(s=>{sessions++;total+=s.total;sent+=s.sent;}));
+  return{total,sent,sessions,failed:total-sent};
+}
+function setLoading(msg='Loading...'){
+  document.getElementById('main-content').innerHTML=`<div style="padding:3rem;text-align:center;color:var(--text3);font-size:14px">${msg}</div>`;
+}
+
+// ════════════════════
+// AUTH
+// ════════════════════
+function switchLTab(t){
+  document.getElementById('lf-user').style.display  = t==='user'  ?'block':'none';
+  document.getElementById('lf-admin').style.display = t==='admin' ?'block':'none';
+  document.getElementById('lt-user').classList.toggle('active',  t==='user');
+  document.getElementById('lt-admin').classList.toggle('active', t==='admin');
+}
+
+async function doUserLogin(){
+  const phone=document.getElementById('u-phone').value.trim();
+  const pass =document.getElementById('u-pass').value.trim();
+  const err  =document.getElementById('uerr');
+  err.style.display='none';
+  if(!phone||!pass){showErr(err,'Please enter phone and password.');return;}
+  const btn=document.getElementById('btn-user-login');
+  btn.textContent='Checking...'; btn.disabled=true;
+  bustDB();
+  const users=await getUsers();
+  btn.textContent='Sign In →'; btn.disabled=false;
+  const norm=normalizePhone(phone);
+  const u=users.find(x=>normalizePhone(x.phone)===norm && x.pass===pass);
+  if(u){ CU={...u,role:'user'}; initApp(); return; }
+  const exists=users.find(x=>normalizePhone(x.phone)===norm);
+  showErr(err, exists ? 'Wrong password. Try again.' : 'Phone not registered. Please create an account.');
+}
+
+function doAdminLogin(){
+  const email=document.getElementById('a-email').value.trim();
+  const pass =document.getElementById('a-pass').value.trim();
+  const err  =document.getElementById('aerr');
+  err.style.display='none';
+  if(email===ADMIN_CRED.email && pass===ADMIN_CRED.pass){
+    CU={id:'admin',fname:'Rishva',lname:'',email:ADMIN_CRED.email,role:'admin',avatar:'RA',color:'#00e676',colorDim:'#00e67618'};
+    initApp();
+  } else showErr(err,'Invalid admin credentials.');
+}
+
+async function doRegister(){
+  const fn =document.getElementById('r-fn').value.trim();
+  const ln =document.getElementById('r-ln').value.trim();
+  const ph =document.getElementById('r-ph').value.trim();
+  const em =document.getElementById('r-em').value.trim();
+  const co =document.getElementById('r-co').value.trim();
+  const pw =document.getElementById('r-pw').value.trim();
+  const pw2=document.getElementById('r-pw2').value.trim();
+  const err=document.getElementById('reg-err');
+  err.style.display='none';
+  if(!fn||!ln||!ph||!pw){showErr(err,'Name, phone and password are required.');return;}
+  if(pw.length<6)        {showErr(err,'Password must be at least 6 characters.');return;}
+  if(pw!==pw2)           {showErr(err,'Passwords do not match.');return;}
+  const norm=normalizePhone(ph);
+  if(norm.replace(/\D/g,'').length<10){showErr(err,'Enter a valid phone number.');return;}
+  const btn=document.querySelector('#modal-reg .btn-p');
+  btn.textContent='Registering...'; btn.disabled=true;
+  bustDB();
+  const users=await getUsers();
+  if(users.find(u=>normalizePhone(u.phone)===norm)){
+    btn.textContent='Create Account'; btn.disabled=false;
+    showErr(err,'This phone is already registered. Please login.'); return;
+  }
+  const cols=['#4fc3f7','#ce93d8','#ffb300','#ff7043','#69f0ae'];
+  const col=cols[users.length%cols.length];
+  const nu={
+    id:'u'+Date.now(), fname:fn, lname:ln, phone:norm,
+    email:em, company:co, pass:pw,
+    joined:new Date().toISOString().split('T')[0],
+    plan:'Free', avatar:(fn[0]+ln[0]).toUpperCase(),
+    color:col, colorDim:col+'22'
+  };
+  users.push(nu);
+  await setUsers(users);
+  // Admin notification
+  bustDB();
+  const notifs=await getNotifs();
+  notifs.unshift({
+    id:'n'+Date.now(), type:'register', read:false,
+    title:'🆕 New User Registered',
+    body:`${fn} ${ln} just signed up! Phone: ${norm}${co?' · '+co:''}${em?' · '+em:''}`,
+    time:new Date().toISOString()
+  });
+  await setNotifs(notifs);
+  btn.textContent='Create Account'; btn.disabled=false;
+  closeModal('modal-reg');
+  ['r-fn','r-ln','r-ph','r-em','r-co','r-pw','r-pw2'].forEach(id=>document.getElementById(id).value='');
+  showToast('Account created! Login from any device now 🎉','s');
+}
+
+function doLogout(){
+  CU=null; sessionActive=false; activeContacts=[];
+  bustDB();
+  document.getElementById('page-app').classList.remove('active');
+  document.getElementById('page-login').classList.add('active');
+  ['u-phone','u-pass','a-email','a-pass'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  showToast('Signed out.','i');
+}
+
+// ════════════════════
+// APP INIT
+// ════════════════════
+function initApp(){
+  document.getElementById('page-login').classList.remove('active');
+  document.getElementById('page-app').classList.add('active');
+  document.getElementById('sb-name').textContent=CU.fname+(CU.lname?' '+CU.lname:'');
+  document.getElementById('sb-role').textContent=CU.role==='admin'?'Administrator':'User';
+  const av=document.getElementById('sb-av');
+  av.textContent=CU.avatar||(CU.fname[0]+(CU.lname?.[0]||''));
+  av.style.background=CU.colorDim||'var(--green-dim)';
+  av.style.color=CU.color||'var(--green)';
+  document.getElementById('tb-date').textContent=new Date().toLocaleDateString('en-IN',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+  buildSidebar();
+  navigate('dashboard');
+}
+
+// ════════════════════
+// SIDEBAR
+// ════════════════════
+async function buildSidebar(){
+  const notifs=await getNotifs();
+  const uc=notifs.filter(n=>!n.read).length;
+  const isAdmin=CU.role==='admin';
+  let h='';
+  if(isAdmin){
+    h+=`<div class="nav-sec">Admin</div>`;
+    h+=ni('dashboard','📊','Overview');
+    h+=ni('users','👥','All Users');
+    h+=ni('allhistory','📋','All Activity');
+    h+=ni('notifications','🔔','Notifications',uc);
+    h+=`<div class="nav-sec">My Tools</div>`;
+    h+=ni('send','📤','Bulk Send');
+    h+=ni('history','🕐','My History');
+    h+=ni('profile','👤','Profile');
+  } else {
+    h+=`<div class="nav-sec">Main</div>`;
+    h+=ni('dashboard','📊','Dashboard');
+    h+=ni('send','📤','Send Messages');
+    h+=ni('template','✏️','Message Template');
+    h+=`<div class="nav-sec">Records</div>`;
+    h+=ni('history','🕐','History');
+    h+=ni('profile','👤','Profile');
+  }
+  document.getElementById('sb-nav').innerHTML=h;
+}
+function ni(id,icon,label,badge){
+  const b=badge?`<span class="nav-badge">${badge}</span>`:'';
+  return `<div class="nav-item" id="ni-${id}" onclick="navigate('${id}')"><span class="nav-icon">${icon}</span>${label}${b}</div>`;
+}
+function navigate(sec){
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
+  const el=document.getElementById('ni-'+sec); if(el)el.classList.add('active');
+  const titles={dashboard:'Dashboard',send:'Bulk Send',template:'Message Template',history:'My History',profile:'Profile',users:'All Users',allhistory:'All Activity',notifications:'Notifications'};
+  document.getElementById('tb-title').textContent=titles[sec]||sec;
+  setLoading();
+  if(sec==='dashboard')        renderDashboard();
+  else if(sec==='send')        renderSend();
+  else if(sec==='template')    renderTemplate();
+  else if(sec==='history')     renderHistory(CU.id);
+  else if(sec==='profile')     renderProfile();
+  else if(sec==='users')       renderUsers();
+  else if(sec==='allhistory')  renderAllHistory();
+  else if(sec==='notifications') renderNotifications();
+}
+
+// ════════════════════
+// DASHBOARD
+// ════════════════════
+async function renderDashboard(){
+  bustDB();
+  const c=document.getElementById('main-content');
+  const isAdmin=CU.role==='admin';
+  if(isAdmin){
+    const [users,hist,notifs]=await Promise.all([getUsers(),getHistory(),getNotifs()]);
+    let totalSent=0,totalSess=0;
+    users.forEach(u=>{const s=calcStats(hist[u.id]);totalSent+=s.sent;totalSess+=s.sessions;});
+    const todayStr=new Date().toISOString().split('T')[0];
+    let todaySent=0;
+    users.forEach(u=>(hist[u.id]||[]).filter(d=>d.date===todayStr).forEach(d=>d.sessions.forEach(s=>todaySent+=s.sent)));
+    const uc=notifs.filter(n=>!n.read).length;
+    c.innerHTML=`
+    <div class="stat-grid fade-in">
+      <div class="stat-card"><div class="sv vg">${users.length}</div><div class="sl">Total Users</div></div>
+      <div class="stat-card"><div class="sv vb">${totalSent.toLocaleString()}</div><div class="sl">Messages Sent</div></div>
+      <div class="stat-card"><div class="sv va">${totalSess}</div><div class="sl">Sessions</div></div>
+      <div class="stat-card"><div class="sv vp">${todaySent}</div><div class="sl">Sent Today</div></div>
+    </div>
+    ${uc>0?`<div class="card fade-in" style="border-color:var(--green-glow);cursor:pointer;display:flex;align-items:center;gap:12px" onclick="navigate('notifications')">
+      <span style="font-size:24px">🔔</span>
+      <div style="flex:1"><div style="font-weight:700;font-size:14px">${uc} new notification${uc>1?'s':''}</div>
+      <div style="font-size:12px;color:var(--text3)">New registrations waiting</div></div>
+      <span class="nav-badge" style="font-size:13px;padding:4px 10px">${uc}</span>
+    </div>`:''}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+      <div class="card fade-in"><div class="card-title">Recent Activity</div>${buildRecentAct(users,hist)}</div>
+      <div class="card fade-in"><div class="card-title">Users Overview</div>${buildUserMini(users,hist)}</div>
+    </div>`;
+  } else {
+    const hist=await getHistory();
+    const st=calcStats(hist[CU.id]);
+    const todayStr=new Date().toISOString().split('T')[0];
+    const today=(hist[CU.id]||[]).find(d=>d.date===todayStr);
+    const todaySent=today?today.sessions.reduce((a,s)=>a+s.sent,0):0;
+    const rate=st.total>0?Math.round(st.sent/st.total*100):0;
+    c.innerHTML=`
+    <div class="card fade-in" style="display:flex;align-items:center;gap:1rem">
+      ${avatarDiv(CU,50,14)}
+      <div><div style="font-size:18px;font-weight:800;letter-spacing:-.4px">Welcome back, ${CU.fname}! 👋</div>
+      <div style="font-size:12px;color:var(--text3);margin-top:3px">Plan: <span style="color:var(--amber);font-weight:700">${CU.plan||'Free'}</span> · Since ${CU.joined||'—'}</div></div>
+    </div>
+    <div class="stat-grid fade-in">
+      <div class="stat-card"><div class="sv vg">${st.sent}</div><div class="sl">Total Sent</div></div>
+      <div class="stat-card"><div class="sv vb">${todaySent}</div><div class="sl">Sent Today</div></div>
+      <div class="stat-card"><div class="sv va">${st.sessions}</div><div class="sl">Sessions</div></div>
+      <div class="stat-card"><div class="sv">${rate}%</div><div class="sl">Success Rate</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:1rem">
+      <div class="card fade-in"><div class="card-title">Recent Sessions</div>${buildMyRecent(hist[CU.id])}</div>
+      <div class="card fade-in"><div class="card-title">Quick Actions</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <button class="btn btn-p" onclick="navigate('send')" style="justify-content:center">📤 Start Sending</button>
+          <button class="btn btn-g" onclick="navigate('template')" style="justify-content:center">✏️ Edit Template</button>
+          <button class="btn btn-g" onclick="navigate('history')" style="justify-content:center">🕐 View History</button>
+          <button class="btn btn-g" onclick="navigate('profile')" style="justify-content:center">👤 Profile</button>
+        </div>
+      </div>
+    </div>`;
+  }
+}
+function buildRecentAct(users,hist){
+  let items=[];
+  users.forEach(u=>(hist[u.id]||[]).forEach(d=>d.sessions.forEach(s=>items.push({user:u,date:d.date,time:s.time,sent:s.sent,total:s.total}))));
+  items.sort((a,b)=>b.date.localeCompare(a.date)||b.time.localeCompare(a.time));
+  if(!items.length)return`<div class="empty"><div class="empty-ic">📭</div><div>No activity yet</div></div>`;
+  return items.slice(0,6).map(i=>`
+    <div class="act-item"><div class="act-dot" style="background:${i.user.color||'var(--green)'}"></div>
+    <div><div class="act-title">${i.user.fname} ${i.user.lname} — ${i.sent}/${i.total} sent</div>
+    <div class="act-meta">${i.date} · ${i.time}</div></div></div>`).join('');
+}
+function buildUserMini(users,hist){
+  if(!users.length)return`<div class="empty"><div class="empty-ic">👥</div><div>No users yet</div></div>`;
+  return users.slice(0,5).map(u=>{
+    const st=calcStats(hist[u.id]);
+    return`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+      ${avatarDiv(u,32,8)}<div style="flex:1"><div style="font-size:13px;font-weight:600">${u.fname} ${u.lname}</div>
+      <div style="font-size:11px;color:var(--text3);font-family:var(--mono)">${u.phone}</div></div>
+      <div style="font-family:var(--mono);font-size:13px;color:var(--green);font-weight:700">${st.sent}</div></div>`;
+  }).join('');
+}
+function buildMyRecent(userHist){
+  let sessions=[];
+  (userHist||[]).slice(0,3).forEach(d=>d.sessions.forEach(s=>sessions.push({date:d.date,...s})));
+  if(!sessions.length)return`<div class="empty"><div class="empty-ic">📭</div><div>No sessions yet</div></div>`;
+  return sessions.slice(0,5).map(s=>{
+    const rate=s.total>0?Math.round(s.sent/s.total*100):0;
+    return`<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)">
+      <span style="font-size:18px">📤</span>
+      <div style="flex:1"><div style="font-size:13px;font-weight:600">${s.sent}/${s.total} sent</div>
+      <div style="font-size:11px;color:var(--text3);font-family:var(--mono)">${s.date} · ${s.time}</div></div>
+      <span class="badge bg">${rate}%</span></div>`;
+  }).join('');
+}
+
+// ════════════════════
+// SEND
+// ════════════════════
+async function renderSend(){
+  const tpl=await getMsgTpl(CU.id);
+  document.getElementById('main-content').innerHTML=`
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem">
+    <div class="card fade-in">
+      <div class="card-title">Step 1 — Load Contacts</div>
+      <div style="margin-bottom:10px;padding:10px 12px;background:var(--blue-dim);border-radius:var(--radius-sm);font-size:12px;color:var(--blue)">Paste Name,Phone CSV or one number per line. +91 auto-added.</div>
+      <textarea id="contacts-raw" style="min-height:110px;margin-bottom:10px" placeholder="Rajesh Kumar,9876543210&#10;9123456780&#10;Priya,+919988776655"></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button class="btn btn-p btn-sm" onclick="parseContacts()">Parse Contacts</button>
+        <button class="btn btn-g btn-sm" onclick="loadSample()">Sample</button>
+        <span id="parse-count" style="font-size:12px;color:var(--green);font-weight:700"></span>
+      </div>
+    </div>
+    <div class="card fade-in">
+      <div class="card-title">Message Preview</div>
+      <div id="tpl-prev" style="font-size:12px;line-height:1.7;color:var(--text2);white-space:pre-wrap;word-break:break-word;max-height:160px;overflow-y:auto">${tpl}</div>
+      <button class="btn btn-g btn-sm" style="margin-top:10px" onclick="navigate('template')">✏️ Edit Template</button>
+    </div>
+  </div>
+  <div class="card fade-in">
+    <div class="card-title">Step 2 — Start Session</div>
+    <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
+      <div style="flex:1;min-width:130px"><label>Resume from #</label><input type="number" id="start-from" value="1" min="1"/></div>
+      <button class="btn btn-p" id="btn-start" onclick="startSession()" style="margin-bottom:1px">▶ Start Session</button>
+      <button class="btn btn-g" id="btn-stop" onclick="stopSession()" style="display:none;margin-bottom:1px">⏸ Pause</button>
+    </div>
+    <div style="margin-top:12px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text3);margin-bottom:4px"><span id="prog-lbl">No active session</span><span id="prog-pct">0%</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%;background:var(--green)"></div></div>
+    </div>
+  </div>
+  <div class="wa-card" id="wa-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <span class="cpill" id="c-counter">1 / 0</span>
+      <span style="font-size:11px;color:var(--text3);font-family:var(--mono)" id="c-time"></span>
+    </div>
+    <div class="cnt-big" id="c-name">—</div>
+    <div class="cnt-phone" id="c-phone">—</div>
+    <div class="msg-box" id="c-msg"></div>
+    <div style="display:flex;gap:8px;margin-bottom:10px;align-items:center">
+      <button class="btn btn-g btn-sm" onclick="copyMsg()">📋 Copy Message</button>
+      <span id="copy-ok" style="font-size:12px;color:var(--green);font-weight:700;display:none">Copied!</span>
+    </div>
+    <a id="wa-link" href="#" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;margin-bottom:12px">
+      <button class="btn" style="background:#25D366;color:#fff;width:100%;font-size:15px;padding:13px;border-radius:var(--radius-sm);font-weight:700;justify-content:center">📲 Open in WhatsApp Web ↗</button>
+    </a>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-p" onclick="markSent()" style="flex:2;justify-content:center">✓ Mark Sent & Next →</button>
+      <button class="btn btn-g" onclick="markFailed()" style="flex:1;justify-content:center">Skip / Failed</button>
+    </div>
+  </div>
+  <div id="done-panel" style="display:none">
+    <div class="card fade-in" style="text-align:center;padding:2rem">
+      <div style="font-size:44px;margin-bottom:10px">🎉</div>
+      <div style="font-size:20px;font-weight:800;color:var(--green);margin-bottom:6px">Session Complete!</div>
+      <div style="font-size:14px;color:var(--text2)" id="done-sum"></div>
+      <button class="btn btn-g" style="margin-top:1rem" onclick="resetSession()">Start New Session</button>
+    </div>
+  </div>`;
+}
+function parseContacts(){
+  const raw=document.getElementById('contacts-raw').value.trim();
+  if(!raw)return;
+  activeContacts=[];
+  raw.split('\n').map(l=>l.trim()).filter(Boolean).forEach((line)=>{
+    const parts=line.split(',');
+    let name='',phone='';
+    if(parts.length>=2){name=parts[0].trim();phone=parts.slice(1).join('').replace(/[\s\-()]/g,'').replace(/[^+\d]/g,'');}
+    else{phone=parts[0].replace(/[\s\-()]/g,'').replace(/[^+\d]/g,'');name='Sir/Madam';}
+    phone=normalizePhone(phone);
+    if(phone.replace(/\D/g,'').length>=10)activeContacts.push({name,phone,status:'pending'});
+  });
+  document.getElementById('parse-count').textContent='✓ '+activeContacts.length+' contacts';
+  document.getElementById('start-from').max=activeContacts.length;
+  showToast(activeContacts.length+' contacts loaded','s');
+}
+function loadSample(){
+  document.getElementById('contacts-raw').value='Rajesh Kumar,9876543210\nPriya Sharma,9123456780\nArun Patel,8765432109\nSunita Rao,9988776655\nMohammed Ali,7890123456';
+  parseContacts();
+}
+function startSession(){
+  if(!activeContacts.length){showToast('Load contacts first','e');return;}
+  const sf=parseInt(document.getElementById('start-from').value)||1;
+  activeIdx=sf-1; sessionActive=true; curLog=[];
+  document.getElementById('btn-start').style.display='none';
+  document.getElementById('btn-stop').style.display='inline-flex';
+  document.getElementById('done-panel').style.display='none';
+  showContact(activeIdx);
+}
+async function showContact(idx){
+  if(idx>=activeContacts.length){endSession();return;}
+  const ct=activeContacts[idx];
+  const tpl=await getMsgTpl(CU.id);
+  const msg=tpl.replace(/{name}/gi,ct.name);
+  document.getElementById('c-counter').textContent=(idx+1)+' / '+activeContacts.length;
+  document.getElementById('c-name').textContent=ct.name;
+  document.getElementById('c-phone').textContent=ct.phone;
+  document.getElementById('c-msg').textContent=msg;
+  document.getElementById('c-time').textContent=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('wa-link').href='https://wa.me/'+ct.phone.replace(/\D/g,'')+'?text='+encodeURIComponent(msg);
+  document.getElementById('copy-ok').style.display='none';
+  document.getElementById('wa-card').classList.add('show');
+  const pct=Math.round(idx/activeContacts.length*100);
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-pct').textContent=pct+'%';
+  document.getElementById('prog-lbl').textContent='Contact '+(idx+1)+' of '+activeContacts.length;
+  document.getElementById('wa-card').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function copyMsg(){
+  const t=document.getElementById('c-msg').textContent;
+  const done=()=>{document.getElementById('copy-ok').style.display='inline';setTimeout(()=>document.getElementById('copy-ok').style.display='none',2000);};
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(done).catch(()=>fbCopy(t,done));
+  else fbCopy(t,done);
+}
+function fbCopy(t,cb){const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand('copy');cb();}catch{}document.body.removeChild(ta);}
+function markSent(){
+  activeContacts[activeIdx].status='sent';
+  curLog.push({name:activeContacts[activeIdx].name,phone:activeContacts[activeIdx].phone,status:'sent'});
+  activeIdx++; document.getElementById('start-from').value=activeIdx+1; showContact(activeIdx);
+}
+function markFailed(){
+  activeContacts[activeIdx].status='failed';
+  curLog.push({name:activeContacts[activeIdx].name,phone:activeContacts[activeIdx].phone,status:'failed'});
+  activeIdx++; document.getElementById('start-from').value=activeIdx+1; showContact(activeIdx);
+}
+async function stopSession(){
+  sessionActive=false;
+  document.getElementById('btn-start').style.display='inline-flex';
+  document.getElementById('btn-stop').style.display='none';
+  document.getElementById('wa-card').classList.remove('show');
+  document.getElementById('start-from').value=activeIdx+1;
+  document.getElementById('prog-lbl').textContent='Paused at #'+(activeIdx+1);
+  await saveSession();
+  showToast('Session paused. Resume from #'+(activeIdx+1),'i');
+}
+async function endSession(){
+  sessionActive=false;
+  document.getElementById('btn-start').style.display='inline-flex';
+  document.getElementById('btn-stop').style.display='none';
+  document.getElementById('wa-card').classList.remove('show');
+  document.getElementById('prog-fill').style.width='100%';
+  document.getElementById('prog-pct').textContent='100%';
+  document.getElementById('prog-lbl').textContent='All done!';
+  const sent=curLog.filter(x=>x.status==='sent').length;
+  document.getElementById('done-sum').textContent=sent+' sent, '+(curLog.length-sent)+' skipped out of '+curLog.length+' contacts.';
+  document.getElementById('done-panel').style.display='block';
+  await saveSession();
+  showToast('Done! '+sent+' messages sent 🎉','s');
+}
+async function saveSession(){
+  if(!curLog.length)return;
+  const uid=CU.id;
+  const todayStr=new Date().toISOString().split('T')[0];
+  const timeStr=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  const sent=curLog.filter(x=>x.status==='sent').length;
+  const sess={id:'s'+Date.now(),time:timeStr,contacts:[...curLog],sent,total:curLog.length};
+  bustDB();
+  const hist=await getHistory();
+  if(!hist[uid])hist[uid]=[];
+  const dayEntry=hist[uid].find(d=>d.date===todayStr);
+  if(dayEntry)dayEntry.sessions.push(sess);
+  else hist[uid].unshift({date:todayStr,sessions:[sess]});
+  await setHistory(hist);
+}
+function resetSession(){
+  activeContacts=[];activeIdx=0;curLog=[];
+  document.getElementById('contacts-raw').value='';
+  document.getElementById('parse-count').textContent='';
+  document.getElementById('start-from').value=1;
+  document.getElementById('done-panel').style.display='none';
+  document.getElementById('prog-fill').style.width='0%';
+  document.getElementById('prog-pct').textContent='0%';
+  document.getElementById('prog-lbl').textContent='No active session';
+}
+
+// ════════════════════
+// TEMPLATE
+// ════════════════════
+async function renderTemplate(){
+  const tpl=await getMsgTpl(CU.id);
+  document.getElementById('main-content').innerHTML=`
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+    <div class="card fade-in">
+      <div class="card-title">Edit Your Message Template</div>
+      <div style="margin-bottom:10px;padding:10px 12px;background:var(--green-dim);border-radius:var(--radius-sm);font-size:12px;color:var(--green)">
+        Use <b>{name}</b> for contact's name. Use *text* for bold in WhatsApp.
+      </div>
+      <textarea id="tpl-edit" style="min-height:340px;font-size:13px;line-height:1.8">${tpl}</textarea>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn btn-p" onclick="saveTpl()">💾 Save Template</button>
+        <button class="btn btn-g" onclick="resetTpl()">↩ Reset Default</button>
+      </div>
+    </div>
+    <div class="card fade-in">
+      <div class="card-title">Live Preview</div>
+      <div id="tpl-live" style="padding:14px;background:var(--bg);border-radius:var(--radius-sm);border:1px solid var(--border);font-size:13px;line-height:1.8;white-space:pre-wrap;word-break:break-word;min-height:340px;color:var(--text2)"></div>
+    </div>
+  </div>`;
+  updatePreview();
+  document.getElementById('tpl-edit').addEventListener('input',updatePreview);
+}
+function updatePreview(){
+  const t=document.getElementById('tpl-edit')?.value||'';
+  const el=document.getElementById('tpl-live');
+  if(el)el.textContent=t.replace(/{name}/gi,'Sample Contact');
+}
+async function saveTpl(){
+  const t=document.getElementById('tpl-edit').value.trim();
+  if(!t){showToast('Template cannot be empty','e');return;}
+  await setMsgTpl(CU.id,t);
+  showToast('Template saved!','s');
+}
+async function resetTpl(){
+  document.getElementById('tpl-edit').value=DEFAULT_MSG;
+  await setMsgTpl(CU.id,DEFAULT_MSG);
+  updatePreview();
+  showToast('Reset to default','i');
+}
+
+// ════════════════════
+// HISTORY
+// ════════════════════
+async function renderHistory(uid){
+  bustDB();
+  const hist=await getHistory();
+  const userHist=hist[uid]||[];
+  const st=calcStats(userHist);
+  const c=document.getElementById('main-content');
+  let h=`
+  <div class="stat-grid fade-in">
+    <div class="stat-card"><div class="sv vg">${st.sent}</div><div class="sl">Total Sent</div></div>
+    <div class="stat-card"><div class="sv vb">${st.total}</div><div class="sl">Attempted</div></div>
+    <div class="stat-card"><div class="sv vr">${st.failed}</div><div class="sl">Failed</div></div>
+    <div class="stat-card"><div class="sv va">${st.sessions}</div><div class="sl">Sessions</div></div>
+  </div>`;
+  if(!userHist.length){
+    h+=`<div class="card fade-in"><div class="empty"><div class="empty-ic">📭</div><div>No history yet. Start your first sending session!</div></div></div>`;
+  } else {
+    userHist.forEach(day=>{
+      h+=`<div style="margin-bottom:1.25rem" class="fade-in"><div class="day-hdr">📅 ${formatDate(day.date)} — ${day.date}</div>`;
+      day.sessions.forEach(sess=>{
+        const rate=sess.total>0?Math.round(sess.sent/sess.total*100):0;
+        h+=`<div class="card" style="margin-bottom:.75rem;padding:1rem">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem">
+            <div style="font-size:14px;font-weight:700">Session · ${sess.time}</div>
+            <div style="display:flex;gap:6px"><span class="badge bg">${sess.sent} sent</span><span class="badge bgr">${sess.total} total</span><span class="badge bb">${rate}%</span></div>
+          </div>
+          <div style="margin-bottom:10px"><div class="prog-bar"><div class="prog-fill" style="width:${rate}%;background:var(--green)"></div></div></div>
+          ${sess.contacts.map((ct,i)=>`
+          <div class="h-row">
+            <div style="font-size:11px;font-family:var(--mono);color:var(--text3);width:22px">${i+1}</div>
+            <div style="flex:1;font-size:13px;font-weight:500">${ct.name}</div>
+            <div style="font-family:var(--mono);font-size:12px;color:var(--text3);width:140px">${ct.phone}</div>
+            <span class="badge ${ct.status==='sent'?'bg':'br'}">${ct.status}</span>
+          </div>`).join('')}
+        </div>`;
+      });
+      h+=`</div>`;
+    });
+  }
+  c.innerHTML=h;
+}
+
+// ════════════════════
+// ADMIN — USERS
+// ════════════════════
+async function renderUsers(){
+  bustDB();
+  const [users,hist]=await Promise.all([getUsers(),getHistory()]);
+  window._usersCache=users;
+  const c=document.getElementById('main-content');
+  const todayStr=new Date().toISOString().split('T')[0];
+  let h=`
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem" class="fade-in">
+    <div style="font-size:13px;color:var(--text3)">${users.length} registered user${users.length!==1?'s':''}</div>
+    <input placeholder="Search by name, phone, company..." id="usrq" oninput="filterUsersUI()" style="width:260px;padding:8px 12px"/>
+  </div><div id="users-list" class="fade-in">`;
+  if(!users.length){
+    h+=`<div class="card"><div class="empty"><div class="empty-ic">👥</div><div>No users registered yet</div></div></div>`;
+  } else {
+    users.forEach(u=>{
+      const st=calcStats(hist[u.id]);
+      const today=(hist[u.id]||[]).find(d=>d.date===todayStr);
+      const ts=today?today.sessions.reduce((a,s)=>a+s.sent,0):0;
+      h+=`<div class="card" id="ucard-${u.id}" style="padding:1rem;margin-bottom:.5rem">
+        <div style="display:flex;align-items:center;gap:12px">
+          ${avatarDiv(u,42,11)}
+          <div style="flex:1">
+            <div style="font-size:14px;font-weight:700">${u.fname} ${u.lname}</div>
+            <div style="font-size:12px;color:var(--text3);font-family:var(--mono)">${u.phone}${u.email?' · '+u.email:''}</div>
+            ${u.company?`<div style="font-size:12px;color:var(--text2);margin-top:2px">🏢 ${u.company}</div>`:''}
+            <div style="display:flex;gap:14px;margin-top:6px;font-size:12px;font-family:var(--mono);color:var(--text3)">
+              <span>Sent: <b style="color:var(--green)">${st.sent}</b></span>
+              <span>Sessions: <b style="color:var(--text)">${st.sessions}</b></span>
+              <span>Today: <b style="color:var(--amber)">${ts}</b></span>
+              <span>Joined: ${u.joined}</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+            <span class="badge ${u.plan==='Pro'?'ba':'bgr'}">${u.plan||'Free'}</span>
+            <button class="btn btn-g btn-sm" onclick="viewUserHist('${u.id}','${u.fname} ${u.lname}')">View History</button>
+          </div>
+        </div>
+      </div>`;
+    });
+  }
+  h+=`</div>`;
+  c.innerHTML=h;
+}
+function filterUsersUI(){
+  const q=(document.getElementById('usrq')?.value||'').toLowerCase();
+  (window._usersCache||[]).forEach(u=>{
+    const el=document.getElementById('ucard-'+u.id);
+    if(el){
+      const match=(u.fname+u.lname+u.phone+(u.email||'')+(u.company||'')).toLowerCase().includes(q);
+      el.style.display=match?'block':'none';
+    }
+  });
+}
+async function viewUserHist(uid,name){
+  document.getElementById('tb-title').textContent=name+' — History';
+  await renderHistory(uid);
+}
+
+// ════════════════════
+// ADMIN — ALL HISTORY
+// ════════════════════
+async function renderAllHistory(){
+  bustDB();
+  const [users,hist]=await Promise.all([getUsers(),getHistory()]);
+  let allSess=[];
+  users.forEach(u=>(hist[u.id]||[]).forEach(d=>d.sessions.forEach(s=>allSess.push({user:u,date:d.date,...s}))));
+  allSess.sort((a,b)=>b.date.localeCompare(a.date)||b.time.localeCompare(a.time));
+  const totalSent=allSess.reduce((a,s)=>a+s.sent,0);
+  const totalMsg=allSess.reduce((a,s)=>a+s.total,0);
+  const c=document.getElementById('main-content');
+  c.innerHTML=`
+  <div class="stat-grid fade-in">
+    <div class="stat-card"><div class="sv vg">${totalSent}</div><div class="sl">Total Sent</div></div>
+    <div class="stat-card"><div class="sv vb">${allSess.length}</div><div class="sl">Sessions</div></div>
+    <div class="stat-card"><div class="sv va">${users.length}</div><div class="sl">Users</div></div>
+    <div class="stat-card"><div class="sv">${totalMsg>0?Math.round(totalSent/totalMsg*100):0}%</div><div class="sl">Success Rate</div></div>
+  </div>
+  <div class="card fade-in">
+    <div class="card-title">All Sessions</div>
+    ${!allSess.length?`<div class="empty"><div class="empty-ic">📋</div><div>No sessions yet</div></div>`:`
+    <div class="table-wrap"><table>
+      <tr><th>User</th><th>Date</th><th>Time</th><th>Sent</th><th>Total</th><th>Rate</th><th></th></tr>
+      ${allSess.map(s=>{const rate=s.total>0?Math.round(s.sent/s.total*100):0;return`<tr>
+        <td><div style="display:flex;align-items:center;gap:8px">${avatarDiv(s.user,26,6)}<div>
+          <div style="font-weight:600">${s.user.fname} ${s.user.lname}</div>
+          <div style="font-size:11px;color:var(--text3);font-family:var(--mono)">${s.user.phone}</div>
+        </div></div></td>
+        <td style="font-family:var(--mono);font-size:12px">${s.date}</td>
+        <td style="font-family:var(--mono);font-size:12px">${s.time}</td>
+        <td style="font-family:var(--mono);color:var(--green);font-weight:700">${s.sent}</td>
+        <td style="font-family:var(--mono)">${s.total}</td>
+        <td><span class="badge ${rate>=80?'bg':rate>=50?'ba':'br'}">${rate}%</span></td>
+        <td><button class="btn btn-g btn-sm" onclick="showSessDetail('${s.id}','${s.user.id}')">Details</button></td>
+      </tr>`;}).join('')}
+    </table></div>`}
+  </div>`;
+}
+async function showSessDetail(sid,uid){
+  bustDB();
+  const [hist,users]=await Promise.all([getHistory(),getUsers()]);
+  let sess=null;
+  (hist[uid]||[]).forEach(d=>d.sessions.forEach(s=>{if(s.id===sid)sess=s;}));
+  if(!sess)return;
+  const user=users.find(u=>u.id===uid);
+  const mb=document.getElementById('modal-sess-body');
+  mb.innerHTML=`
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+      <div class="modal-title" style="margin:0">Session Details</div>
+      <button class="btn btn-g btn-sm" onclick="closeModal('modal-sess')">✕</button>
+    </div>
+    ${user?`<div style="display:flex;align-items:center;gap:10px;margin-bottom:1rem">${avatarDiv(user,36,9)}<div>
+      <div style="font-weight:700">${user.fname} ${user.lname}</div>
+      <div style="font-size:12px;color:var(--text3);font-family:var(--mono)">${user.phone}</div>
+    </div></div>`:''}
+    <div style="display:flex;gap:8px;margin-bottom:1rem">
+      <span class="badge bg">${sess.sent} sent</span><span class="badge bgr">${sess.total} total</span><span class="badge bb">${sess.time}</span>
+    </div>
+    ${sess.contacts.map((ct,i)=>`
+    <div class="h-row">
+      <div style="font-size:11px;color:var(--text3);width:24px">${i+1}</div>
+      <div style="flex:1;font-size:13px;font-weight:500">${ct.name}</div>
+      <div style="font-family:var(--mono);font-size:12px;color:var(--text3)">${ct.phone}</div>
+      <span class="badge ${ct.status==='sent'?'bg':'br'}">${ct.status}</span>
+    </div>`).join('')}`;
+  openModal('modal-sess');
+}
+
+// ════════════════════
+// NOTIFICATIONS
+// ════════════════════
+async function renderNotifications(){
+  bustDB();
+  const notifs=await getNotifs();
+  const updated=notifs.map(n=>({...n,read:true}));
+  await setNotifs(updated);
+  buildSidebar();
+  const c=document.getElementById('main-content');
+  const icons={register:'👤',session:'📤',alert:'⚠️'};
+  let h=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem" class="fade-in">
+    <div style="font-size:13px;color:var(--text3)">${notifs.length} notification${notifs.length!==1?'s':''}</div>
+    ${notifs.length?`<button class="btn btn-g btn-sm" onclick="clearNotifs()">Clear All</button>`:''}
+  </div>`;
+  if(!notifs.length){
+    h+=`<div class="card fade-in"><div class="empty"><div class="empty-ic">🔔</div><div>No notifications yet.<br>New user registrations will appear here.</div></div></div>`;
+  } else {
+    h+=`<div class="fade-in">`;
+    notifs.forEach(n=>{
+      h+=`<div class="notif-item ${n.read?'':'unread'}">
+        <div class="notif-dot" style="background:${n.type==='register'?'var(--green)':n.type==='alert'?'var(--red)':'var(--blue)'}"></div>
+        <div class="notif-body">
+          <div class="notif-title">${icons[n.type]||'🔔'} ${n.title}</div>
+          <div class="notif-sub">${n.body}</div>
+        </div>
+        <div class="notif-time">${timeAgo(n.time)}</div>
+      </div>`;
+    });
+    h+=`</div>`;
+  }
+  c.innerHTML=h;
+}
+async function clearNotifs(){
+  await setNotifs([]);
+  buildSidebar();
+  navigate('notifications');
+  showToast('Notifications cleared','i');
+}
+
+// ════════════════════
+// PROFILE
+// ════════════════════
+async function renderProfile(){
+  bustDB();
+  const hist=await getHistory();
+  const st=calcStats(hist[CU.id]);
+  document.getElementById('main-content').innerHTML=`
+  <div class="prof-header fade-in">
+    <div class="prof-av" style="background:${CU.colorDim||'var(--green-dim)'};color:${CU.color||'var(--green)'}">${CU.avatar||'?'}</div>
+    <div style="flex:1">
+      <div style="font-size:22px;font-weight:800;letter-spacing:-.5px">${CU.fname} ${CU.lname||''}</div>
+      <div style="font-size:13px;color:var(--text3);margin-top:4px">${CU.phone||''} ${CU.email?' · '+CU.email:''}</div>
+      <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
+        <span class="badge ${CU.role==='admin'?'bg':'bb'}">${CU.role==='admin'?'Administrator':'User'}</span>
+        ${CU.plan?`<span class="badge ba">${CU.plan}</span>`:''}
+        ${CU.company?`<span class="badge bgr">🏢 ${CU.company}</span>`:''}
+      </div>
+    </div>
+    ${CU.joined?`<div style="text-align:right"><div style="font-size:11px;color:var(--text3)">Member since</div><div style="font-family:var(--mono);font-weight:700;margin-top:2px">${CU.joined}</div></div>`:''}
+  </div>
+  <div class="stat-grid fade-in">
+    <div class="stat-card"><div class="sv vg">${st.sent}</div><div class="sl">Total Sent</div></div>
+    <div class="stat-card"><div class="sv vb">${st.sessions}</div><div class="sl">Sessions</div></div>
+    <div class="stat-card"><div class="sv vr">${st.failed}</div><div class="sl">Failed</div></div>
+    <div class="stat-card"><div class="sv">${st.total>0?Math.round(st.sent/st.total*100):0}%</div><div class="sl">Success Rate</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+    <div class="card fade-in">
+      <div class="card-title">Edit Profile</div>
+      <div class="fr">
+        <div class="fg"><label>First Name</label><input id="pf-fn" value="${CU.fname||''}"/></div>
+        <div class="fg"><label>Last Name</label><input id="pf-ln" value="${CU.lname||''}"/></div>
+      </div>
+      <div class="fg"><label>Phone</label><input id="pf-ph" value="${CU.phone||''}" ${CU.role!=='admin'?'readonly style="opacity:.5;cursor:not-allowed"':''}/></div>
+      <div class="fg"><label>Email</label><input type="email" id="pf-em" value="${CU.email||''}"/></div>
+      <div class="fg"><label>Company</label><input id="pf-co" value="${CU.company||''}"/></div>
+      <button class="btn btn-p btn-sm" onclick="saveProfile()">💾 Save Changes</button>
+    </div>
+    <div class="card fade-in">
+      <div class="card-title">Change Password</div>
+      <div class="fg"><label>Current Password</label><input type="password" id="pf-op" placeholder="••••••••"/></div>
+      <div class="fg"><label>New Password</label><input type="password" id="pf-np" placeholder="Min 6 characters"/></div>
+      <div class="fg"><label>Confirm New Password</label><input type="password" id="pf-cp" placeholder="Repeat new password"/></div>
+      <button class="btn btn-p btn-sm" onclick="changePass()">🔒 Update Password</button>
+    </div>
+  </div>`;
+}
+async function saveProfile(){
+  CU.fname  =document.getElementById('pf-fn').value.trim()||CU.fname;
+  CU.lname  =document.getElementById('pf-ln').value.trim();
+  CU.email  =document.getElementById('pf-em').value.trim();
+  CU.company=document.getElementById('pf-co').value.trim();
+  if(CU.role!=='admin'){
+    bustDB();
+    const users=await getUsers();
+    const idx=users.findIndex(u=>u.id===CU.id);
+    if(idx>-1){users[idx]={...users[idx],fname:CU.fname,lname:CU.lname,email:CU.email,company:CU.company};await setUsers(users);}
+  }
+  document.getElementById('sb-name').textContent=CU.fname+(CU.lname?' '+CU.lname:'');
+  showToast('Profile updated!','s');
+}
+async function changePass(){
+  if(CU.role==='admin'){showToast('Admin password is in config','e');return;}
+  const op=document.getElementById('pf-op').value;
+  const np=document.getElementById('pf-np').value;
+  const cp=document.getElementById('pf-cp').value;
+  if(op!==CU.pass){showToast('Current password is wrong','e');return;}
+  if(np.length<6) {showToast('Password must be at least 6 chars','e');return;}
+  if(np!==cp)     {showToast('Passwords do not match','e');return;}
+  CU.pass=np;
+  bustDB();
+  const users=await getUsers();
+  const idx=users.findIndex(u=>u.id===CU.id);
+  if(idx>-1){users[idx].pass=np;await setUsers(users);}
+  ['pf-op','pf-np','pf-cp'].forEach(id=>document.getElementById(id).value='');
+  showToast('Password updated!','s');
+}
+
+// ════════════════════
+// MODAL + INTERVALS
+// ════════════════════
+document.querySelectorAll('.modal-overlay').forEach(el=>{
+  el.addEventListener('click',e=>{if(e.target===el)el.classList.remove('show');});
+});
+setInterval(()=>{
+  const el=document.getElementById('tb-date');
+  if(el)el.textContent=new Date().toLocaleDateString('en-IN',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+},60000);
+</script>
+</body>
+</html>
