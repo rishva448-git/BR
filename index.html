@@ -176,6 +176,10 @@ label{font-size:11px;font-weight:700;color:var(--text3);display:block;margin-bot
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 .fade-in{animation:fadeUp .35s ease both}
 </style>
+<<<<<<< HEAD
+=======
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+>>>>>>> 3ead362 (Initial commit: add serve.js and index.html)
 </head>
 <body>
 <div class="grid-bg"></div>
@@ -328,9 +332,15 @@ const firebaseConfig = {
 // Data stored in a free JSONbin.io bin (persistent, global, free)
 // Replace MASTER_KEY and BIN_ID after creating your free account at jsonbin.io
 
+<<<<<<< HEAD
 const JSONBIN_KEY  = '$2b$10$REPLACE_WITH_YOUR_JSONBIN_API_KEY';
 const JSONBIN_BIN  = 'REPLACE_WITH_YOUR_BIN_ID';
 const USE_JSONBIN  = JSONBIN_KEY !== '$2b$10$REPLACE_WITH_YOUR_JSONBIN_API_KEY';
+=======
+const JSONBIN_KEY  = '$2a$10$Sf8iA6Vyzd8sWXZh/5Kf8OHR2sOePbZGx1V0PVU4JXwpx7Oy.vLxq';
+const JSONBIN_BIN  = '69e9953f36566621a8e0ebba';
+const USE_JSONBIN  = JSONBIN_KEY !== '$2a$10$Sf8iA6Vyzd8sWXZh/5Kf8OHR2sOePbZGx1V0PVU4JXwpx7Oy.vLxq';
+>>>>>>> 3ead362 (Initial commit: add serve.js and index.html)
 
 // ── Fallback: localStorage when not configured (for testing) ──
 const LS_KEY = 'br3_data';
@@ -382,6 +392,44 @@ function bustDB()                  { DB_LOADED=false; }
 
 const ADMIN_CRED = { email:'rishva448@gmail.com', pass:'Rishva@2010' };
 
+<<<<<<< HEAD
+=======
+// ══════════════════════════════════════
+// EMAILJS — sends real email to admin
+// on every new user registration
+// Setup: emailjs.com (free) → get keys
+// ══════════════════════════════════════
+const EJS_SERVICE  = 'service_itjtyyn';   // e.g. service_abc123
+const EJS_TEMPLATE = 'template_fz4kock';  // e.g. template_xyz789
+const EJS_KEY      = 'MA8qyODLVAW8jJMIC';   // e.g. user_AbCdEfGh
+
+// Initialize EmailJS
+(function(){
+  try { emailjs.init({ publicKey: EJS_KEY }); } catch(e) {}
+})();
+
+async function sendAdminEmail(userData) {
+  // Skip if not configured yet
+  if (EJS_SERVICE === 'YOUR_SERVICE_ID') return;
+  try {
+    await emailjs.send(EJS_SERVICE, EJS_TEMPLATE, {
+      to_email   : 'rishva448@gmail.com',
+      to_name    : 'Rishva (Admin)',
+      from_name  : 'BulkReach System',
+      subject    : '🆕 New User Registered — BulkReach',
+      user_name  : userData.fname + ' ' + userData.lname,
+      user_phone : userData.phone,
+      user_email : userData.email || 'Not provided',
+      user_company: userData.company || 'Not provided',
+      joined_date: userData.joined,
+      reply_to   : 'noreply@bulkreach.app'
+    });
+  } catch(e) {
+    console.warn('EmailJS send failed:', e);
+  }
+}
+
+>>>>>>> 3ead362 (Initial commit: add serve.js and index.html)
 const DEFAULT_MSG = `Hi {name} 👋,
 
 I'm *Rishva*, Founder & CEO of *Techveons Creations*.
@@ -523,16 +571,29 @@ async function doRegister(){
   };
   users.push(nu);
   await setUsers(users);
+<<<<<<< HEAD
   // Admin notification
+=======
+  // Admin in-app notification
+>>>>>>> 3ead362 (Initial commit: add serve.js and index.html)
   bustDB();
   const notifs=await getNotifs();
   notifs.unshift({
     id:'n'+Date.now(), type:'register', read:false,
     title:'🆕 New User Registered',
+<<<<<<< HEAD
     body:`${fn} ${ln} just signed up! Phone: ${norm}${co?' · '+co:''}${em?' · '+em:''}`,
     time:new Date().toISOString()
   });
   await setNotifs(notifs);
+=======
+    body:`${fn} ${ln} signed up! Phone: ${norm}${co?' · '+co:''}${em?' · '+em:''}`,
+    time:new Date().toISOString()
+  });
+  await setNotifs(notifs);
+  // Send real email to admin Gmail
+  sendAdminEmail(nu);
+>>>>>>> 3ead362 (Initial commit: add serve.js and index.html)
   btn.textContent='Create Account'; btn.disabled=false;
   closeModal('modal-reg');
   ['r-fn','r-ln','r-ph','r-em','r-co','r-pw','r-pw2'].forEach(id=>document.getElementById(id).value='');
@@ -1240,4 +1301,8 @@ setInterval(()=>{
 },60000);
 </script>
 </body>
+<<<<<<< HEAD
 </html>
+=======
+</html>
+>>>>>>> 3ead362 (Initial commit: add serve.js and index.html)
